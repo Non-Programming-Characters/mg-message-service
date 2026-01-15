@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import ru.solomka.message.chat.request.SendMessageRequest;
-import ru.solomka.message.message.WebSocketChannel;
 
 @RestController
 @RequestMapping("/api/v1/message")
@@ -19,7 +18,6 @@ import ru.solomka.message.message.WebSocketChannel;
 public class ChatWebsocketRestAdapter {
 
     @NonNull WebSocketChannel webSocketChannel;
-
 
     @PostMapping("/topic/send")
     public ResponseEntity<Void> sendMessage(@RequestBody SendMessageRequest request) {
