@@ -1,6 +1,6 @@
 plugins {
 	java
-	id("org.springframework.boot") version "3.5.2"
+	id("org.springframework.boot") version "3.5.9"
 	id("io.spring.dependency-management") version "1.1.7"
 	id("com.google.devtools.ksp") version "1.8.10-1.0.9"
 }
@@ -14,7 +14,7 @@ java {
 buildscript {
 	repositories { gradlePluginPortal() }
 	dependencies {
-		classpath("org.springframework.boot:org.springframework.boot.gradle.plugin:3.5.2")
+		classpath("org.springframework.boot:org.springframework.boot.gradle.plugin:3.5.9")
 	}
 }
 
@@ -34,10 +34,9 @@ springBoot {
 	mainClass = "ru.solomka.message.spring.MgMessageService"
 }
 
-extra["springCloudVersion"] = "2024.0.0"
 dependencyManagement {
 	imports {
-		mavenBom("org.springframework.cloud:spring-cloud-dependencies:${property("springCloudVersion")}")
+		mavenBom(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
 	}
 }
 
@@ -47,6 +46,7 @@ subprojects {
 	apply(plugin = "io.spring.dependency-management")
 	apply(plugin = "com.google.devtools.ksp")
 
+
 	group = "ru.solomka"
 
 	springBoot {
@@ -55,7 +55,7 @@ subprojects {
 
 	dependencyManagement {
 		imports {
-			mavenBom("org.springframework.cloud:spring-cloud-dependencies:${property("springCloudVersion")}")
+			mavenBom(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
 		}
 	}
 
@@ -67,6 +67,13 @@ subprojects {
 		annotationProcessor(rootProject.libs.projectlombok.lombok)
 
 		implementation(rootProject.libs.jetbrains.annotations)
+
+		testImplementation("org.mockito:mockito-core")
+		testImplementation("org.mockito:mockito-junit-jupiter")
+		testImplementation("org.junit.jupiter:junit-jupiter-api")
+		testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
+
+
 		implementation(rootProject.libs.projectlombok.lombok)
 	}
 }
